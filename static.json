@@ -7,45 +7,137 @@
   "data": {
     "version": "1.0.0",
     "attributes": {
+      "features": {
+        "requireAuthentication":  false,
+        "jsonata": true,
+        "transfer": true
+      },
       "metadata": {
-        "title": "Search | Globus Search Portal"
+        "title": "Science Gateways 2025: Search Portal",
+        "description": "From the USDA Data Catalog"
+      },
+      "theme": {
+        "colors": {
+          "brand": {
+            "50": "#FCE9E9",
+            "100": "#F6C0C0",
+            "200": "#F19898",
+            "300": "#EB7070",
+            "400": "#E54848",
+            "500": "#E01F1F",
+            "600": "#B31919",
+            "700": "#861313",
+            "800": "#590D0D",
+            "900": "#2D0606"
+          }
+        }
       },
       "content": {
-        "headline": "Globus Search Portal"
-      },
-      "features": {
-        "transfer": false
+        "headline": "Science Gateways 2025: Example Portal",
+
+        "logo": {
+          "src": "images/Globus_logo_WHITE_square.png",
+          "alt": "Globus.org"
+        },
+        "navigation": {
+          "items": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/abought/serverless-globus-gateways-2025",
+              "authenticated": false
+            },
+            {
+              "label": "Gateways 2025",
+              "href": "https://sciencegateways.org/gateways2025-program",
+              "authenticated": false
+            }
+          ]
+        }
       },
       "components": {
         "Result": {
-          "heading": "entries[0].content.name",
+          "heading": "entries[0].content.title",
+          "summary": "entries[0].content.description",
+          "globus": {
+            "transfer": {
+              "collection": {
+                "property": "entries[0].content.globus.collection_id"
+              },
+              "path": {
+                "property": "entries[0].content.globus.path"
+              },
+              "type": {
+                "property": "entries[0].content.globus.type"
+              }
+            }
+          },
           "fields": [
             {
-              "label": "Tags",
-              "property": "entries[0].content.tags"
+              "label": "ID",
+              "property": "subject"
             },
             {
-              "label": "Region",
-              "property": "entries[0].content.region"
+              "label": "License",
+              "property": "entries[0].content.license",
+              "type": "link"
+            },
+            {
+              "label": "Last Modified",
+              "property": "entries[0].content.modified",
+              "type": "date"
+            },
+            {
+              "label": "Keyword",
+              "property": "$join(entries[0].content.keyword, ';')"
+            },
+            {
+              "label": "Agency",
+              "property": "entries[0].content.agencyName"
+            },
+            {
+              "label": "Division",
+              "property": "entries[0].content.programName"
+            },
+            {
+              "label": "Preview",
+              "property": "[entries[0].content.previewImage, 'images/sg_placeholder.png'][0]",
+              "type": "globus.embed",
+              "options": {
+                "collection": "15b90ae8-7750-4f4e-969f-76272f96cae2",
+                "height": "400px",
+                "width": "400px"
+              }
             }
           ]
         }
       },
       "globus": {
+        "application": {
+          "client_id": "67694129-caf1-4a46-bae5-ede7092f6a54",
+          "scopes": [
+            "https://auth.globus.org/scopes/15b90ae8-7750-4f4e-969f-76272f96cae2/https"
+          ]
+        },
         "search": {
-          "index": "78b92aca-e361-4307-8f66-bc448f20e2c3",
+          "index": "dac32458-1f40-47af-8dc5-cd29a3d540f6",
           "facets": [
             {
-              "name": "Tags",
-              "field_name": "tags",
+              "name": "Keywords",
+              "field_name": "keyword",
               "type": "terms",
-              "size": 10
+              "size": 25
             },
             {
-              "name": "Region",
-              "field_name": "region",
+              "name": "Program",
+              "field_name": "programName",
               "type": "terms",
-              "size": 10
+              "size": 20
+            },
+            {
+              "name": "Agency",
+              "field_name": "agencyName",
+              "type": "terms",
+              "size": 5
             }
           ]
         }
